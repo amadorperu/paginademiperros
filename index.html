@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rocket & Leo · Los Schnauzers Blancos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,800;0,9..144,900;1,9..144,500&family=Space+Grotesk:wght@300;400;500;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #FFF8EC;
+    --peach: #FFD3B6;
+    --coral: #FF6B6B;
+    --magenta: #FF2E93;
+    --violet: #7B2CBF;
+    --sky: #4CC9F0;
+    --teal: #06D6A0;
+    --sun: #FFD93D;
+    --ink: #1A1423;
+    --soft: #F5E6D3;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Space Grotesk',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+    cursor:none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor{
+    position:fixed;
+    width:24px;height:24px;
+    border-radius:50%;
+    background:var(--magenta);
+    pointer-events:none;
+    mix-blend-mode:difference;
+    z-index:9999;
+    transition:transform .15s ease;
+    transform:translate(-50%,-50%);
+  }
+  .cursor-trail{
+    position:fixed;
+    width:60px;height:60px;
+    border:2px solid var(--coral);
+    border-radius:50%;
+    pointer-events:none;
+    z-index:9998;
+    transition:transform .3s ease,width .3s,height .3s;
+    transform:translate(-50%,-50%);
+  }
+
+  /* NOISE OVERLAY */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity:.08;
+    pointer-events:none;
+    z-index:1000;
+    mix-blend-mode:multiply;
+  }
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;
+    padding:24px 48px;
+    display:flex;justify-content:space-between;align-items:center;
+    z-index:100;
+    backdrop-filter:blur(12px);
+    background:rgba(255,248,236,.7);
+    border-bottom:2px solid var(--ink);
+  }
+  .logo{
+    font-family:'Fraunces',serif;
+    font-weight:900;font-style:italic;
+    font-size:28px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .logo-paw{
+    display:inline-block;
+    animation:wag 2s infinite ease-in-out;
+  }
+  @keyframes wag{
+    0%,100%{transform:rotate(-15deg)}
+    50%{transform:rotate(15deg)}
+  }
+  .nav-links{display:flex;gap:32px;list-style:none}
+  .nav-links a{
+    text-decoration:none;color:var(--ink);
+    font-weight:500;font-size:15px;
+    position:relative;padding:4px 0;
+    transition:color .3s;
+  }
+  .nav-links a::after{
+    content:"";position:absolute;bottom:-2px;left:0;
+    width:0;height:3px;background:var(--magenta);
+    transition:width .4s cubic-bezier(.7,0,.3,1);
+  }
+  .nav-links a:hover{color:var(--magenta)}
+  .nav-links a:hover::after{width:100%}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;
+    padding:140px 48px 80px;
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 15% 30%,var(--peach) 0%,transparent 40%),
+      radial-gradient(circle at 85% 70%,#FFE0F0 0%,transparent 45%),
+      radial-gradient(circle at 50% 100%,#E0F4FF 0%,transparent 50%),
+      var(--cream);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:60px;
+    align-items:center;
+    max-width:1400px;margin:0 auto;
+    position:relative;z-index:2;
+  }
+  .hero-title{
+    font-family:'Fraunces',serif;
+    font-size:clamp(60px,9vw,140px);
+    line-height:.9;
+    font-weight:900;
+    letter-spacing:-.04em;
+  }
+  .hero-title .word{
+    display:inline-block;
+    opacity:0;
+    transform:translateY(40px);
+    animation:reveal .8s forwards cubic-bezier(.2,.8,.2,1);
+  }
+  .hero-title .word:nth-child(1){animation-delay:.1s}
+  .hero-title .word:nth-child(2){animation-delay:.25s;color:var(--magenta);font-style:italic}
+  .hero-title .word:nth-child(3){animation-delay:.4s}
+  .hero-title .word:nth-child(4){animation-delay:.55s;color:var(--violet)}
+  @keyframes reveal{
+    to{opacity:1;transform:translateY(0)}
+  }
+  .hero-sub{
+    margin-top:32px;
+    font-size:20px;line-height:1.5;
+    max-width:480px;
+    opacity:0;
+    animation:reveal .8s .8s forwards cubic-bezier(.2,.8,.2,1);
+  }
+  .hero-cta{
+    margin-top:40px;display:flex;gap:16px;flex-wrap:wrap;
+    opacity:0;
+    animation:reveal .8s 1s forwards cubic-bezier(.2,.8,.2,1);
+  }
+  .btn{
+    padding:18px 32px;
+    border-radius:100px;
+    border:2px solid var(--ink);
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;font-size:15px;
+    cursor:none;
+    transition:all .3s cubic-bezier(.7,0,.3,1);
+    background:var(--ink);color:var(--cream);
+    text-decoration:none;
+    display:inline-flex;align-items:center;gap:8px;
+    position:relative;overflow:hidden;
+  }
+  .btn:hover{transform:translateY(-4px) rotate(-2deg);box-shadow:8px 8px 0 var(--magenta)}
+  .btn-secondary{background:transparent;color:var(--ink)}
+  .btn-secondary:hover{box-shadow:8px 8px 0 var(--violet)}
+
+  /* HERO PHOTO */
+  .hero-photo{
+    position:relative;
+    aspect-ratio:1;
+    opacity:0;
+    animation:reveal 1.2s .3s forwards cubic-bezier(.2,.8,.2,1);
+  }
+  .hero-photo-wrap{
+    width:100%;height:100%;
+    border-radius:50%;
+    overflow:hidden;
+    border:6px solid var(--ink);
+    box-shadow:20px 20px 0 var(--coral);
+    position:relative;
+    background:linear-gradient(135deg,var(--peach),#FFE0F0);
+  }
+  .hero-photo-wrap img{
+    width:100%;height:100%;
+    object-fit:cover;
+    transition:transform .8s cubic-bezier(.2,.8,.2,1);
+  }
+  .hero-photo-wrap:hover img{transform:scale(1.1)}
+
+  /* FLOATING BLOBS */
+  .blob{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(40px);
+    opacity:.5;
+    z-index:1;
+  }
+  .blob-1{
+    width:300px;height:300px;
+    background:var(--magenta);
+    top:10%;right:-5%;
+    animation:float 8s infinite ease-in-out;
+  }
+  .blob-2{
+    width:250px;height:250px;
+    background:var(--sky);
+    bottom:5%;left:-3%;
+    animation:float 10s infinite ease-in-out reverse;
+  }
+  .blob-3{
+    width:200px;height:200px;
+    background:var(--sun);
+    top:50%;left:40%;
+    animation:float 12s infinite ease-in-out;
+  }
+  @keyframes float{
+    0%,100%{transform:translate(0,0) scale(1)}
+    33%{transform:translate(50px,-30px) scale(1.1)}
+    66%{transform:translate(-30px,40px) scale(.9)}
+  }
+
+  /* STICKER BADGE */
+  .badge{
+    position:absolute;
+    width:140px;height:140px;
+    background:var(--sun);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Caveat',cursive;
+    font-size:22px;font-weight:700;
+    text-align:center;
+    border:3px solid var(--ink);
+    top:80px;right:60px;
+    animation:spin 12s linear infinite;
+    z-index:5;
+  }
+  .badge span{transform:rotate(-15deg);line-height:1.1}
+  @keyframes spin{
+    from{transform:rotate(0deg)}
+    to{transform:rotate(360deg)}
+  }
+
+  /* SECTION TITLES */
+  .section{
+    padding:120px 48px;
+    position:relative;
+  }
+  .section-tag{
+    display:inline-block;
+    font-family:'Caveat',cursive;
+    font-size:32px;
+    color:var(--magenta);
+    transform:rotate(-3deg);
+    margin-bottom:8px;
+  }
+  .section-title{
+    font-family:'Fraunces',serif;
+    font-size:clamp(40px,6vw,90px);
+    line-height:.95;
+    font-weight:900;
+    letter-spacing:-.03em;
+    margin-bottom:60px;
+  }
+  .section-title em{
+    color:var(--coral);
+    font-style:italic;
+  }
+
+  /* MEET SECTION */
+  .meet{
+    background:var(--ink);
+    color:var(--cream);
+  }
+  .meet .section-tag{color:var(--sun)}
+  .meet .section-title em{color:var(--magenta)}
+  .pups-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    max-width:1300px;margin:0 auto;
+  }
+  .pup-card{
+    background:var(--cream);
+    color:var(--ink);
+    border-radius:32px;
+    padding:40px;
+    position:relative;
+    overflow:hidden;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1);
+    border:3px solid var(--cream);
+  }
+  .pup-card:hover{transform:translateY(-12px) rotate(-1deg)}
+  .pup-card:nth-child(2):hover{transform:translateY(-12px) rotate(1deg)}
+  .pup-card::before{
+    content:"";
+    position:absolute;inset:0;
+    background:linear-gradient(135deg,transparent 60%,rgba(255,46,147,.15));
+    pointer-events:none;
+  }
+  .pup-photo-wrap{
+    aspect-ratio:1;
+    border-radius:24px;
+    margin-bottom:24px;
+    overflow:hidden;
+    position:relative;
+    border:3px solid var(--ink);
+  }
+  .pup-photo-wrap img{
+    width:100%;height:100%;
+    object-fit:cover;
+    transition:transform .6s cubic-bezier(.2,.8,.2,1);
+  }
+  .pup-card:hover .pup-photo-wrap img{transform:scale(1.08)}
+  .pup-name{
+    font-family:'Fraunces',serif;
+    font-size:48px;font-weight:900;
+    font-style:italic;
+    margin-bottom:8px;
+  }
+  .pup-meta{
+    display:flex;gap:16px;flex-wrap:wrap;
+    margin-bottom:16px;
+  }
+  .pup-meta span{
+    padding:6px 14px;
+    background:var(--peach);
+    border-radius:100px;
+    font-size:13px;font-weight:500;
+    border:2px solid var(--ink);
+  }
+  .pup-card:nth-child(2) .pup-meta span{background:var(--sky)}
+  .pup-desc{font-size:16px;line-height:1.6}
+
+  .heart{
+    position:absolute;
+    top:30px;right:30px;
+    font-size:32px;
+    animation:pulse 1s infinite;
+    z-index:2;
+  }
+  @keyframes pulse{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.3)}
+  }
+
+  /* ADVENTURES MARQUEE */
+  .marquee{
+    overflow:hidden;
+    background:var(--coral);
+    border-top:4px solid var(--ink);
+    border-bottom:4px solid var(--ink);
+    padding:30px 0;
+    transform:rotate(-2deg);
+    margin:80px -20px;
+  }
+  .marquee-track{
+    display:flex;
+    gap:60px;
+    white-space:nowrap;
+    animation:scroll 25s linear infinite;
+    font-family:'Fraunces',serif;
+    font-size:48px;font-weight:900;
+    font-style:italic;
+    color:var(--cream);
+  }
+  .marquee-track span{display:flex;align-items:center;gap:60px}
+  @keyframes scroll{
+    from{transform:translateX(0)}
+    to{transform:translateX(-50%)}
+  }
+
+  /* GALLERY */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    max-width:1400px;margin:0 auto;
+  }
+  .gallery-item{
+    aspect-ratio:1;
+    border-radius:20px;
+    overflow:hidden;
+    position:relative;
+    cursor:none;
+    transition:transform .4s cubic-bezier(.2,.8,.2,1);
+    border:3px solid var(--ink);
+  }
+  .gallery-item:hover{transform:scale(1.05) rotate(2deg);z-index:5}
+  .gallery-item:nth-child(2){grid-column:span 2;grid-row:span 2}
+  .gallery-item img{
+    width:100%;height:100%;
+    object-fit:cover;
+    transition:transform .6s cubic-bezier(.2,.8,.2,1);
+    filter:saturate(1.1);
+  }
+  .gallery-item:hover img{transform:scale(1.15)}
+  .gallery-caption{
+    position:absolute;bottom:12px;left:12px;
+    background:var(--ink);color:var(--cream);
+    padding:6px 14px;border-radius:100px;
+    font-size:13px;font-weight:500;
+    font-family:'Caveat',cursive;
+    font-size:18px;
+    z-index:2;
+  }
+  .gallery-item::after{
+    content:"";
+    position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.4));
+    z-index:1;
+    pointer-events:none;
+  }
+
+  /* FACTS */
+  .facts{
+    background:linear-gradient(180deg,var(--cream),var(--peach));
+  }
+  .facts-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:32px;
+    max-width:1300px;margin:0 auto;
+  }
+  .fact-card{
+    background:var(--cream);
+    border:3px solid var(--ink);
+    border-radius:24px;
+    padding:40px 32px;
+    position:relative;
+    transition:all .4s cubic-bezier(.2,.8,.2,1);
+  }
+  .fact-card:hover{
+    transform:translate(-6px,-6px);
+    box-shadow:12px 12px 0 var(--ink);
+  }
+  .fact-num{
+    font-family:'Fraunces',serif;
+    font-size:72px;font-weight:900;
+    font-style:italic;
+    line-height:1;
+    margin-bottom:16px;
+    background:linear-gradient(135deg,var(--magenta),var(--violet));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .fact-card:nth-child(2) .fact-num{background:linear-gradient(135deg,var(--coral),var(--sun));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .fact-card:nth-child(3) .fact-num{background:linear-gradient(135deg,var(--sky),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .fact-card:nth-child(4) .fact-num{background:linear-gradient(135deg,var(--teal),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .fact-card:nth-child(5) .fact-num{background:linear-gradient(135deg,var(--sun),var(--magenta));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .fact-card:nth-child(6) .fact-num{background:linear-gradient(135deg,var(--violet),var(--coral));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .fact-title{
+    font-family:'Fraunces',serif;
+    font-size:24px;font-weight:800;
+    margin-bottom:12px;
+  }
+  .fact-text{font-size:15px;line-height:1.6;opacity:.8}
+
+  /* INTERACTIVE PAW BUTTON */
+  .paw-zone{
+    background:var(--ink);
+    color:var(--cream);
+    text-align:center;
+    padding:120px 48px;
+  }
+  .paw-zone .section-title{margin-bottom:24px}
+  .paw-zone .section-title em{color:var(--sun)}
+  .paw-btn{
+    width:180px;height:180px;
+    border-radius:50%;
+    background:var(--magenta);
+    border:4px solid var(--cream);
+    cursor:none;
+    font-size:80px;
+    display:inline-flex;
+    align-items:center;justify-content:center;
+    transition:all .3s cubic-bezier(.2,.8,.2,1);
+    margin-top:32px;
+    position:relative;
+    animation:bounce 2s infinite ease-in-out;
+  }
+  @keyframes bounce{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-12px)}
+  }
+  .paw-btn:hover{background:var(--sun);transform:scale(1.1) rotate(15deg)}
+  .paw-counter{
+    font-family:'Fraunces',serif;
+    font-size:24px;
+    margin-top:32px;
+    font-style:italic;
+  }
+  .paw-counter span{
+    color:var(--sun);
+    font-size:48px;font-weight:900;
+    display:inline-block;
+    min-width:60px;
+  }
+
+  /* FOOTER */
+  footer{
+    background:var(--cream);
+    padding:60px 48px;
+    text-align:center;
+    border-top:2px solid var(--ink);
+  }
+  .footer-title{
+    font-family:'Fraunces',serif;
+    font-size:48px;font-weight:900;
+    font-style:italic;
+    margin-bottom:16px;
+  }
+  .footer-paws{font-size:32px;margin:24px 0}
+  .footer-credit{font-size:14px;opacity:.6}
+
+  /* PAW SPLASH ANIMATION */
+  .paw-splash{
+    position:fixed;
+    pointer-events:none;
+    font-size:32px;
+    animation:splash 1s forwards;
+    z-index:9000;
+  }
+  @keyframes splash{
+    0%{transform:translate(-50%,-50%) scale(0) rotate(0);opacity:1}
+    100%{transform:translate(-50%,-200%) scale(1.5) rotate(360deg);opacity:0}
+  }
+
+  /* Image loading fallback */
+  img{background:linear-gradient(135deg,var(--peach),#FFE0F0)}
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    body{cursor:auto}
+    .cursor,.cursor-trail{display:none}
+    .nav-links{display:none}
+    nav{padding:16px 24px}
+    .hero{padding:100px 24px 60px}
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .badge{width:100px;height:100px;font-size:16px;top:80px;right:20px}
+    .section{padding:80px 24px}
+    .pups-grid{grid-template-columns:1fr}
+    .gallery-grid{grid-template-columns:repeat(2,1fr)}
+    .gallery-item:nth-child(2){grid-column:span 2;grid-row:auto}
+    .facts-grid{grid-template-columns:1fr}
+    .marquee-track{font-size:32px}
+    .btn{padding:14px 24px;font-size:14px}
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor"></div>
+<div class="cursor-trail"></div>
+
+<nav>
+  <div class="logo"><span class="logo-paw">🐾</span> Rocket & Leo</div>
+  <ul class="nav-links">
+    <li><a href="#meet">Conócenos</a></li>
+    <li><a href="#gallery">Galería</a></li>
+    <li><a href="#facts">Datos</a></li>
+    <li><a href="#paw">¡Saluda!</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="badge"><span>¡Dos<br>schnauzers<br>blancos!</span></div>
+
+  <div class="hero-grid">
+    <div>
+      <h1 class="hero-title">
+        <span class="word">Rocket</span>
+        <span class="word">&amp;</span>
+        <span class="word">Leo</span>
+        <span class="word">✨</span>
+      </h1>
+      <p class="hero-sub">Dos schnauzers blancos, un mundo de aventuras. Hermanos peludos, expertos en abrazos, ladridos coordinados y siestas sincronizadas.</p>
+      <div class="hero-cta">
+        <a href="#meet" class="btn">Conoce al dúo →</a>
+        <a href="#gallery" class="btn btn-secondary">Ver galería</a>
+      </div>
+    </div>
+
+    <div class="hero-photo">
+      <div class="hero-photo-wrap">
+        <img src="https://thumbs.dreamstime.com/b/two-white-schnauzer-dogs-sitting-isolated-grey-background-133396373.jpg" alt="Rocket y Leo, los schnauzers blancos" loading="eager">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEET -->
+<section class="section meet" id="meet">
+  <div style="max-width:1400px;margin:0 auto">
+    <span class="section-tag">~ los protagonistas ~</span>
+    <h2 class="section-title">Conoce al <em>dúo dinámico</em></h2>
+
+    <div class="pups-grid">
+      <!-- ROCKET -->
+      <div class="pup-card">
+        <div class="heart">💕</div>
+        <div class="pup-photo-wrap">
+          <img src="https://thumbs.dreamstime.com/b/white-miniature-schnauzer-puppy-isolated-32701555.jpg" alt="Rocket, el schnauzer blanco aventurero">
+        </div>
+        <h3 class="pup-name">Rocket</h3>
+        <div class="pup-meta">
+          <span>🎂 3 años</span>
+          <span>🚀 Veloz</span>
+          <span>🎾 Tenis Pro</span>
+        </div>
+        <p class="pup-desc">El alma aventurera del dúo. Rocket persigue rayos de sol, colecciona zapatillas perdidas y se especializa en sonrisas radiantes a la hora del desayuno.</p>
+      </div>
+
+      <!-- LEO -->
+      <div class="pup-card">
+        <div class="heart">💕</div>
+        <div class="pup-photo-wrap">
+          <img src="https://thumbs.dreamstime.com/b/white-miniature-schnauzer-puppy-34137284.jpg" alt="Leo, el schnauzer blanco soñador">
+        </div>
+        <h3 class="pup-name">Leo</h3>
+        <div class="pup-meta">
+          <span>🎂 2 años</span>
+          <span>🦁 Valiente</span>
+          <span>💃 Bailarín</span>
+        </div>
+        <p class="pup-desc">La estrella del show. Leo danza al ritmo de la cuchara, persigue su propia cola en círculos perfectos y guarda calcetines como tesoros.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>🐾 ROCKET &amp; LEO 🐾 PURO AMOR 🐾 BARBAS LEGENDARIAS 🐾 SCHNAUZERS UNIDOS 🐾 ROCKET &amp; LEO 🐾 PURO AMOR 🐾 BARBAS LEGENDARIAS 🐾 SCHNAUZERS UNIDOS 🐾</span>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<section class="section" id="gallery">
+  <div style="max-width:1400px;margin:0 auto">
+    <span class="section-tag">~ momentos peludos ~</span>
+    <h2 class="section-title">Galería de <em>aventuras</em></h2>
+
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://thumbs.dreamstime.com/b/white-miniature-schnauzer-puppy-isolated-32701555.jpg" alt="Rocket jugando">
+        <span class="gallery-caption">¡A jugar!</span>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://thumbs.dreamstime.com/b/two-white-schnauzer-dogs-sitting-isolated-grey-background-133396373.jpg" alt="Rocket y Leo juntos">
+        <span class="gallery-caption">Hermanos para siempre</span>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://thumbs.dreamstime.com/b/white-miniature-schnauzer-puppy-34137284.jpg" alt="Leo descansando">
+        <span class="gallery-caption">Siesta sagrada</span>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://thumbs.dreamstime.com/b/happy-miniature-schnauzer-dog-26595474.jpg" alt="Día de baño">
+        <span class="gallery-caption">Hora del baño</span>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://thumbs.dreamstime.com/b/white-miniature-schnauzer-puppy-isolated-32701555.jpg" alt="Corriendo">
+        <span class="gallery-caption">¡A correr!</span>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://thumbs.dreamstime.com/b/happy-miniature-schnauzer-dog-26595474.jpg" alt="Fiesta">
+        <span class="gallery-caption">¡Fiesta!</span>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://thumbs.dreamstime.com/b/white-miniature-schnauzer-puppy-34137284.jpg" alt="Galletas">
+        <span class="gallery-caption">¡Galletas!</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACTS -->
+<section class="section facts" id="facts">
+  <div style="max-width:1400px;margin:0 auto">
+    <span class="section-tag">~ datos curiosos ~</span>
+    <h2 class="section-title">Por qué los <em>schnauzers</em><br>son inolvidables</h2>
+
+    <div class="facts-grid">
+      <div class="fact-card">
+        <div class="fact-num">01</div>
+        <h3 class="fact-title">Barbas legendarias</h3>
+        <p class="fact-text">Sus icónicas barbas y cejas no son solo estética: les dan ese aire de filósofo gruñón irresistible.</p>
+      </div>
+      <div class="fact-card">
+        <div class="fact-num">02</div>
+        <h3 class="fact-title">Inteligencia brillante</h3>
+        <p class="fact-text">Aprenden trucos en minutos. Si no te obedecen, no es por falta de inteligencia, es por exceso de personalidad.</p>
+      </div>
+      <div class="fact-card">
+        <div class="fact-num">03</div>
+        <h3 class="fact-title">Hipoalergénicos</h3>
+        <p class="fact-text">Su pelo en lugar de pelaje los hace amigos perfectos de quienes son sensibles a las alergias.</p>
+      </div>
+      <div class="fact-card">
+        <div class="fact-num">04</div>
+        <h3 class="fact-title">Corazón gigante</h3>
+        <p class="fact-text">Pequeños de tamaño, enormes de espíritu. Protectores leales y compañeros eternos de toda la familia.</p>
+      </div>
+      <div class="fact-card">
+        <div class="fact-num">05</div>
+        <h3 class="fact-title">Origen alemán</h3>
+        <p class="fact-text">Nacidos en Alemania en el siglo XV. La palabra "Schnauze" significa "hocico" en alemán. ¡Honor a la barba!</p>
+      </div>
+      <div class="fact-card">
+        <div class="fact-num">06</div>
+        <h3 class="fact-title">Energía infinita</h3>
+        <p class="fact-text">Vienen con batería recargable incluida. Ideales para corredores, paseos largos y aventuras espontáneas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAW INTERACTIVE -->
+<section class="paw-zone" id="paw">
+  <span class="section-tag" style="color:var(--sun)">~ haz click ~</span>
+  <h2 class="section-title">¡Dales <em>cariño</em>!</h2>
+  <p style="font-size:18px;max-width:500px;margin:0 auto;opacity:.8">Cada click es una caricia virtual. Rocket y Leo lo agradecerán con la cola.</p>
+  <button class="paw-btn" id="pawBtn">🐾</button>
+  <div class="paw-counter"><span id="pawCount">0</span> caricias entregadas</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <h3 class="footer-title">Rocket &amp; Leo</h3>
+  <p>Dos schnauzers, mil historias. Sigue sus aventuras peludas.</p>
+  <div class="footer-paws">🐾 🤍 🐾 🤍 🐾</div>
+  <p class="footer-credit">Hecho con cariño · © 2026</p>
+</footer>
+
+<script>
+// ===== CUSTOM CURSOR =====
+const cursor = document.querySelector('.cursor');
+const trail = document.querySelector('.cursor-trail');
+let mx=0,my=0,tx=0,ty=0;
+
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cursor.style.left=mx+'px';
+  cursor.style.top=my+'px';
+});
+
+function animateTrail(){
+  tx += (mx-tx)*0.15;
+  ty += (my-ty)*0.15;
+  trail.style.left=tx+'px';
+  trail.style.top=ty+'px';
+  requestAnimationFrame(animateTrail);
+}
+animateTrail();
+
+// Cursor expand on interactive elements
+document.querySelectorAll('a,button,.gallery-item,.pup-card,.fact-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.transform='translate(-50%,-50%) scale(.5)';
+    trail.style.width='80px';
+    trail.style.height='80px';
+    trail.style.borderColor='#FFD93D';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cursor.style.transform='translate(-50%,-50%) scale(1)';
+    trail.style.width='60px';
+    trail.style.height='60px';
+    trail.style.borderColor='#FF6B6B';
+  });
+});
+
+// ===== PAW BUTTON =====
+const pawBtn = document.getElementById('pawBtn');
+const pawCount = document.getElementById('pawCount');
+let count = 0;
+
+const splashEmojis = ['🐾','💕','✨','🦴','🎾','💖','🌟','🐶'];
+
+pawBtn.addEventListener('click',(e)=>{
+  count++;
+  pawCount.textContent = count;
+  pawCount.style.transform='scale(1.3)';
+  setTimeout(()=>pawCount.style.transform='scale(1)',200);
+  pawCount.style.transition='transform .2s';
+
+  // create splash
+  for(let i=0;i<6;i++){
+    const splash = document.createElement('div');
+    splash.className='paw-splash';
+    splash.textContent = splashEmojis[Math.floor(Math.random()*splashEmojis.length)];
+    const rect = pawBtn.getBoundingClientRect();
+    splash.style.left = (rect.left + rect.width/2 + (Math.random()-.5)*100) + 'px';
+    splash.style.top = (rect.top + rect.height/2) + 'px';
+    splash.style.animationDelay = (i*0.05) + 's';
+    document.body.appendChild(splash);
+    setTimeout(()=>splash.remove(),1500);
+  }
+
+  // change color
+  const colors=['#FF2E93','#FFD93D','#4CC9F0','#06D6A0','#FF6B6B','#7B2CBF'];
+  pawBtn.style.background = colors[count%colors.length];
+});
+
+// ===== SCROLL REVEAL =====
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.style.opacity='1';
+      entry.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:0.15});
+
+document.querySelectorAll('.pup-card,.fact-card,.gallery-item').forEach((el,i)=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(40px)';
+  el.style.transition=`opacity .8s cubic-bezier(.2,.8,.2,1) ${i*0.08}s,transform .8s cubic-bezier(.2,.8,.2,1) ${i*0.08}s`;
+  observer.observe(el);
+});
+
+// ===== PARALLAX BLOBS =====
+window.addEventListener('mousemove',e=>{
+  const x = (e.clientX/window.innerWidth - .5)*30;
+  const y = (e.clientY/window.innerHeight - .5)*30;
+  document.querySelectorAll('.blob').forEach((b,i)=>{
+    const factor = (i+1)*0.5;
+    b.style.transform = `translate(${x*factor}px,${y*factor}px)`;
+  });
+});
+
+// ===== RANDOM SPARKLES on scroll =====
+let sparkleTimeout;
+window.addEventListener('scroll',()=>{
+  clearTimeout(sparkleTimeout);
+  sparkleTimeout = setTimeout(()=>{
+    if(Math.random()>0.7){
+      const sparkle = document.createElement('div');
+      sparkle.textContent='✨';
+      sparkle.style.cssText=`
+        position:fixed;
+        left:${Math.random()*window.innerWidth}px;
+        top:${Math.random()*window.innerHeight}px;
+        font-size:24px;
+        pointer-events:none;
+        z-index:9000;
+        animation:splash 1.5s forwards;
+      `;
+      document.body.appendChild(sparkle);
+      setTimeout(()=>sparkle.remove(),1500);
+    }
+  },100);
+});
+
+// ===== TILT EFFECT on pup cards =====
+document.querySelectorAll('.pup-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const rx = (y/rect.height - .5)*-10;
+    const ry = (x/rect.width - .5)*10;
+    card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-12px)`;
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform='';
+  });
+});
+
+console.log('🐾 Rocket & Leo están listos para conquistar tu corazón! 🐾');
+</script>
+
+</body>
+</html>
